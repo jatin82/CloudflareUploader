@@ -11,36 +11,9 @@ py -m venv .venv
 
 Create [R2 S3 credentials](https://developers.cloudflare.com/r2/api/tokens/)
 with Object Read & Write access scoped to the destination bucket. Use the
-access key ID and secret access key, not the API token value. Fill in
-`configStartup.json` next to `upload.py` (create it if missing):
-
-```json
-{
-  "account_id": "",
-  "access_key_id": "",
-  "secret_access_key": ""
-}
-```
-
-To XOR-obfuscate the credentials in place, run:
-
-```powershell
-.\.venv\Scripts\python.exe .\encrypt_config.py
-```
-
-Enter and confirm your key at the hidden prompts. The key is not saved.
-The uploader detects the obfuscated file and prompts for the same key on each
-run; decryption happens only in memory. Plaintext configurations still work.
-The obfuscated JSON contains only a base64-encoded `data` field.
-The encryption script refuses to process an already-obfuscated file.
-To change the credentials or key, replace the file with the plaintext JSON above,
-update it, and run the encryption script again.
-
-**Warning:** repeating-key XOR is only obfuscation, not secure encryption, and
-does not authenticate the file. Keep the credentials file private even after
-obfuscation. It is ignored by Git. Alternatively,
+access key ID and secret access key, not the API token value. Set the
 `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` environment
-variables override the corresponding fields.
+variables.
 
 Set the destination in `config.json` next to `upload.py`:
 
